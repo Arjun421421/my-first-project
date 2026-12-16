@@ -1,0 +1,2828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b40">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app-icon-192.png">
+
+<title>HallConnect | Vemana Institute of Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', Georgia, serif;
+    background: #f0f2f9;
+    color: #071e45;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+    min-height: 123px;
+    background: #061b40;
+    border-bottom: 4px solid #f3b52b;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 30px;
+    gap: 20px;
+}
+
+.logo {
+    width: 190px;
+    height: 95px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: rgb(2, 29, 87);
+    border-radius: 8px;
+}
+
+.college-name h1 {
+    color: #eccb0b;
+    font-size: clamp(17px, 2vw, 27px);
+    text-align: center;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    padding: 15px 18px;
+    border-radius: 35px;
+    font-size: 17px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+nav a.active {
+    background: linear-gradient(120deg, #ffdc78, #e9a51b);
+    color: #071e45;
+}
+
+nav a:hover {
+    background: #ffffff20;
+}
+
+nav a.active:hover {
+    background: #f5c34f;
+}
+
+.signin {
+    color: white;
+    border: 2px solid white;
+    padding: 15px 28px;
+    border-radius: 35px;
+    white-space: nowrap;
+    font-size: 17px;
+}
+
+.install-app-button {
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* HOME INTRO */
+
+.home-hero {
+    padding: 0;
+    background: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.home-hero-banner {
+    position: relative;
+    max-width: 1600px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.home-hero-picture {
+    display: block;
+}
+
+.home-hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.home-hero-content {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.home-hero-eyebrow,
+.home-hero-title,
+.home-hero-copy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.home-hero-eyebrow,
+.home-hero-title,
+.home-hero-copy {
+    margin: -1px;
+    padding: 0;
+    border: 0;
+}
+
+.home-hero-action {
+    position: absolute;
+    top: 66%;
+    left: 4.5%;
+    width: 15%;
+    height: 17%;
+    border-radius: 999px;
+    color: transparent;
+    font-size: 0;
+    text-decoration: none;
+    pointer-events: auto;
+}
+
+.home-hero-action:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.home-hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(34px, 9vw, 44px);
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.home-hero-copy {
+    color: #f1f3f6;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.home-hero-action-label {
+    display: none;
+}
+
+.home-hero-action-icon {
+    margin-left: 8px;
+}
+
+.home-guide {
+    padding: 20px 24px 76px;
+    background: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.guide-card {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 52px);
+    border: 1px solid #dfe5ef;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 12px 30px #10284a0d;
+}
+
+.section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #eaf0f8;
+    color: #061b40;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.guide-card h2,
+.student-benefits h2 {
+    color: #071e45;
+    font-family: Arial, sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+}
+
+.guide-card p {
+    max-width: 850px;
+    margin: 20px 0 28px;
+    color: #69756f;
+    font-size: clamp(18px, 2.4vw, 24px);
+    line-height: 1.55;
+}
+
+.home-action {
+    min-height: 58px;
+    padding: 15px 25px;
+    border-radius: 12px;
+    background: #061b40;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    transition: background .2s, transform .2s;
+}
+
+.home-action:hover {
+    background: #174078;
+    transform: translateY(-2px);
+}
+
+.student-benefits {
+    padding: 76px 24px 84px;
+    background: #f0f2f9;
+    font-family: Arial, sans-serif;
+}
+
+.student-benefits-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.student-benefits h2 {
+    margin-bottom: 18px;
+}
+
+.benefits-intro {
+    max-width: 850px;
+    margin-bottom: 36px;
+    color: #69756f;
+    font-size: clamp(18px, 2.4vw, 24px);
+    line-height: 1.55;
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.benefit-card {
+    min-height: 245px;
+    padding: 32px;
+    border: 1px solid #dfe5ef;
+    border-radius: 24px;
+    background: white;
+    box-shadow: 0 12px 30px #10284a0d;
+}
+
+.benefit-number {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    background: #eaf0f8;
+    color: #061b40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.benefit-card h3 {
+    margin-bottom: 12px;
+    color: #071e45;
+    font-size: 24px;
+}
+
+.benefit-card p {
+    color: #69756f;
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+.home-closing {
+    padding: 48px 24px;
+    background: #fff;
+}
+
+.home-closing-card {
+    max-width: 1320px;
+    min-height: 220px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 28px;
+    background: #061b40;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.home-closing h2 {
+    max-width: 900px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.about-page {
+    padding: 48px 24px 72px;
+    background: #f0f2f9;
+    font-family: Arial, sans-serif;
+}
+
+.about-page-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-intro {
+    padding: clamp(30px, 6vw, 64px);
+    border-radius: 28px;
+    background: #061b40;
+    color: white;
+}
+
+.about-intro .section-eyebrow {
+    margin-bottom: 20px;
+}
+
+.about-intro h2 {
+    max-width: 900px;
+    margin-bottom: 18px;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.15;
+}
+
+.about-intro p {
+    max-width: 900px;
+    color: #d8e1ee;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.65;
+}
+
+.about-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.about-fact,
+.about-story,
+.about-photo-card,
+.about-location {
+    border: 1px solid #dfe5ef;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 12px 30px #10284a0d;
+}
+
+.about-fact {
+    padding: 22px;
+}
+
+.about-fact strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #061b40;
+    font-size: 19px;
+}
+
+.about-fact span {
+    color: #69756f;
+    line-height: 1.5;
+}
+
+.about-story {
+    margin-bottom: 24px;
+    padding: clamp(26px, 4vw, 40px);
+}
+
+.about-story h3,
+.about-location h3 {
+    margin-bottom: 14px;
+    color: #071e45;
+    font-size: clamp(23px, 3vw, 30px);
+}
+
+.about-story p,
+.about-location p {
+    color: #536171;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.about-story p + p {
+    margin-top: 14px;
+}
+
+.about-campus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+.about-photo-card {
+    overflow: hidden;
+    margin: 0;
+}
+
+.about-campus-photo {
+    width: 100%;
+    min-height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.about-location {
+    padding: clamp(24px, 4vw, 36px);
+}
+
+.about-location address {
+    margin-bottom: 18px;
+    color: #536171;
+    font-size: 17px;
+    font-style: normal;
+    line-height: 1.6;
+}
+
+.about-map {
+    width: 100%;
+    min-height: 300px;
+    border: 0;
+    border-radius: 14px;
+    display: block;
+}
+
+.about-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #174078;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.about-photo-caption {
+    padding: 16px 20px;
+    color: #536171;
+    line-height: 1.5;
+}
+
+.about-website {
+    margin-top: 24px;
+    padding: 26px;
+    border-radius: 20px;
+    background: white;
+    text-align: center;
+}
+
+.about-website p {
+    margin-bottom: 10px;
+    color: #536171;
+}
+
+.about-website-link {
+    display: inline-flex;
+    padding: 13px 20px;
+    border-radius: 12px;
+    background: #061b40;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.about-website-link:hover {
+    background: #174078;
+}
+
+.legal-page {
+    padding: 48px 24px 72px;
+    background: #f0f2f9;
+    font-family: Arial, sans-serif;
+}
+
+.legal-page-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.legal-intro {
+    margin-bottom: 24px;
+    padding: clamp(30px, 6vw, 56px);
+    border-radius: 26px;
+    background: #061b40;
+    color: white;
+}
+
+.legal-intro h1 {
+    margin-bottom: 12px;
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+.legal-intro p {
+    color: #d8e1ee;
+    line-height: 1.6;
+}
+
+.legal-content {
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid #dfe5ef;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 12px 30px #10284a0d;
+}
+
+.legal-content section + section {
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid #dfe5ef;
+}
+
+.legal-content h2 {
+    margin-bottom: 10px;
+    color: #071e45;
+    font-size: 22px;
+}
+
+.legal-content p,
+.legal-content li {
+    color: #536171;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.legal-content p + p {
+    margin-top: 12px;
+}
+
+.legal-content ul {
+    margin: 10px 0 0;
+    padding-left: 22px;
+}
+
+.legal-updated {
+    margin-top: 18px !important;
+    color: #6b7280 !important;
+    font-size: 14px !important;
+}
+
+/* HALL SECTION */
+
+.halls {
+    padding: 45px 25px 35px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 35px;
+    margin-bottom: 5px;
+}
+
+.line {
+    width: 225px;
+    height: 2px;
+    background: #e4b74d;
+}
+
+.section-heading h2 {
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.api-status {
+    margin: -10px 0 22px;
+    color: #475569;
+    font: 600 14px/1.5 Arial, sans-serif;
+    text-align: center;
+}
+
+.api-status[data-state="connected"] {
+    color: #176b3a;
+}
+
+.api-status[data-state="warning"],
+.api-status[data-state="error"] {
+    color: #a33a24;
+}
+
+/* HALL CARDS */
+
+.hall-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.hall-card {
+    min-height: 300px;
+
+    background: white;
+    border: 1px solid #dfe5ef;
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+
+    box-shadow: 0 5px 18px #132c5220;
+    transition: .3s;
+}
+
+.hall-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px #132c5230;
+}
+
+/* HALL IMAGES */
+
+.hall-image {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+}
+
+/* AUDITORIUM IMAGE FIX */
+
+.auditorium-visual {
+    min-height: 300px;
+    height: 100%;
+
+    overflow: hidden;
+    background: none;
+    display: block;
+}
+
+.auditorium-visual .hall-image {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+}
+
+/* HALL DETAILS */
+
+.hall-details {
+    padding: 18px 16px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.hall-title {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.hall-icon {
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #061d43;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+}
+
+.hall-title h3 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.description {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.hall-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    border-top: 1px solid #cbd2de;
+
+    padding: 13px 0;
+    gap: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-icon {
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+}
+
+.details-btn {
+    min-height: 48px;
+    margin-top: auto;
+
+    border-radius: 35px;
+    background: #061d43;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.details-btn:hover {
+    background: #174078;
+}
+
+/* FOOTER */
+
+footer {
+    min-height: 110px;
+
+    background: #061b40;
+    border-top: 4px solid #f3b52b;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 30px;
+    gap: 20px;
+}
+
+.footer-logo {
+    width: 190px;
+    height: 85px;
+    flex-shrink: 0;
+}
+
+.footer-logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    background: rgb(2, 29, 87);
+
+    border-radius: 8px;
+}
+
+.divider {
+    height: 50px;
+    width: 2px;
+    background: #ffffff80;
+}
+
+.copyright {
+    font-size: 13px;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    gap: 13px;
+
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.footer-links a {
+    color: white;
+}
+
+.footer-links a:hover {
+    color: #f3b52b;
+}
+
+.footer-links a + a {
+    border-left: 1px solid white;
+    padding-left: 13px;
+}
+
+.social {
+    display: flex;
+    gap: 12px;
+}
+
+.social a {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    background: white;
+    color: #061b40;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 1100px) {
+
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header-right {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hall-container {
+        grid-template-columns: 1fr;
+    }
+
+    .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    footer {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    header {
+        padding: 12px;
+    }
+
+    .logo {
+        width: 230px;
+        height: 75px;
+    }
+
+    .college-name h1 {
+        font-size: 17px;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    nav {
+        gap: 3px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .signin {
+        font-size: 13px;
+        padding: 10px 18px;
+    }
+
+    .home-hero-banner {
+        min-height: 340px;
+    }
+
+    .home-hero-banner::before {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background: linear-gradient(90deg, #061b40f2 0%, #061b40d9 62%, #061b4060 100%);
+        content: "";
+    }
+
+    .home-hero-picture {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+    }
+
+    .home-hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .home-hero-content {
+        position: relative;
+        z-index: 2;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 8px;
+        min-height: 340px;
+        align-items: flex-start;
+        padding: 14px 20px;
+        pointer-events: none;
+    }
+
+    .home-hero-eyebrow,
+    .home-hero-title,
+    .home-hero-copy {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+    }
+
+    .home-hero-eyebrow {
+        color: #e8b532;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .home-hero-title {
+        max-width: 340px;
+        color: #fff;
+        font-size: clamp(28px, 8vw, 34px);
+        line-height: 1.04;
+    }
+
+    .home-hero-copy {
+        max-width: 340px;
+        font-size: 14px;
+    }
+
+    .home-hero-action {
+        position: static;
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        height: auto;
+        padding: 11px 20px;
+        border-radius: 999px;
+        background: #e8b532;
+        box-shadow: 0 8px 18px #04163270;
+        color: #071e45;
+        font: 700 16px Arial, sans-serif;
+        text-decoration: none;
+    }
+
+    .home-hero-action-label {
+        display: inline;
+    }
+
+    .home-guide {
+        padding: 16px 14px 54px;
+    }
+
+    .guide-card {
+        padding: 26px 22px;
+        border-radius: 22px;
+    }
+
+    .section-eyebrow {
+        margin-bottom: 20px;
+        font-size: 12px;
+    }
+
+    .guide-card p {
+        margin: 18px 0 24px;
+    }
+
+    .student-benefits {
+        padding: 56px 14px 62px;
+    }
+
+    .benefits-intro {
+        margin-bottom: 26px;
+    }
+
+    .benefit-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .benefit-card {
+        min-height: 0;
+        padding: 26px 22px;
+        border-radius: 20px;
+    }
+
+    .benefit-number {
+        margin-bottom: 24px;
+    }
+
+    .home-closing {
+        padding: 28px 14px;
+    }
+
+    .home-closing-card {
+        min-height: 190px;
+        padding: 28px 22px;
+        border-radius: 22px;
+    }
+
+    .about-page {
+        padding: 32px 14px 48px;
+    }
+
+    .legal-page {
+        padding: 32px 14px 48px;
+    }
+
+    .about-intro {
+        border-radius: 22px;
+    }
+
+    .legal-intro {
+        border-radius: 22px;
+    }
+
+    .about-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .about-fact {
+        padding: 18px;
+    }
+
+    .about-campus-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .about-campus-photo {
+        aspect-ratio: 16 / 10;
+    }
+
+    .about-map {
+        min-height: 260px;
+    }
+
+    .halls {
+        padding: 35px 12px 25px;
+    }
+
+    .section-heading {
+        gap: 12px;
+    }
+
+    .line {
+        width: 45px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .hall-card {
+        grid-template-columns: 1fr;
+    }
+
+    .hall-image,
+    .auditorium-visual {
+        height: 220px;
+        min-height: 220px;
+    }
+
+    .auditorium-visual .hall-image {
+        height: 220px;
+        min-height: 220px;
+    }
+
+    .hall-details {
+        padding: 15px;
+    }
+
+    .hall-title h3 {
+        font-size: 21px;
+    }
+
+    .description {
+        font-size: 16px;
+    }
+
+    footer {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .copyright {
+        line-height: 1.5;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.portal-section,
+.booking-section {
+    padding: 48px 25px;
+    scroll-margin-top: 20px;
+}
+
+#signin.portal-section {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-y: auto;
+    place-items: center;
+    padding: 24px;
+    background: rgba(5, 20, 47, 0.48);
+    backdrop-filter: blur(5px);
+    scroll-margin: 0;
+    overscroll-behavior: contain;
+}
+
+body.signin-open {
+    overflow: hidden;
+}
+
+.signin-dialog {
+    position: relative;
+    width: min(100%, 900px);
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    margin: auto;
+    padding: 32px;
+    border: 1px solid #dfe5ef;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 24px 70px #071e4560;
+    overscroll-behavior: contain;
+}
+
+.signin-close {
+    position: absolute;
+    z-index: 1;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid #dfe5ef;
+    border-radius: 50%;
+    background: #f4f7fb;
+    color: #123766;
+    font: 400 28px/1 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.signin-close:focus-visible {
+    outline: 3px solid #4d86c6;
+    outline-offset: 2px;
+}
+
+.section-description {
+    margin: 0 auto 24px;
+    max-width: 760px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.auth-role-chooser {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 320px));
+    justify-content: center;
+    gap: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.auth-role-button {
+    display: flex;
+    min-height: 110px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 22px;
+    border: 1px solid #dfe5ef;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 5px 18px #132c5218;
+    color: #071e45;
+    font: 700 18px Arial, sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.auth-role-button span {
+    font: 400 14px/1.5 Arial, sans-serif;
+}
+
+.auth-role-button:hover {
+    border-color: #e9a51b;
+}
+
+.auth-role-button:focus-visible,
+.auth-back-button:focus-visible {
+    outline: 3px solid #e9a51b99;
+    outline-offset: 2px;
+}
+
+.auth-view {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.auth-back-button {
+    display: block;
+    margin: 0 auto 18px;
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: #123766;
+    font: 700 14px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.auth-inline-button {
+    display: block;
+    margin: 14px auto 0;
+    border: 0;
+    background: transparent;
+    color: #123766;
+    font: 600 14px Arial, sans-serif;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.auth-single-form {
+    grid-template-columns: minmax(0, 540px);
+    justify-content: center;
+}
+
+.portal-card,
+.account-panel,
+.booking-panel,
+.booking-record {
+    background: white;
+    border: 1px solid #dfe5ef;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #132c5218;
+}
+
+.portal-card,
+.booking-panel {
+    padding: 24px;
+}
+
+.portal-card h3,
+.booking-panel h3 {
+    margin-bottom: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+    border: 0;
+    padding: 0;
+    font: 600 14px/1.4 Arial, sans-serif;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #b9c5d6;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #071e45;
+    background: #fff;
+    font: 16px Arial, sans-serif;
+}
+
+.form-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+   .time-picker {
+       display: grid;
+       grid-template-columns: 1fr 1fr 1fr;
+       gap: 8px;
+   }
+
+   .time-picker select {
+       text-align: center;
+   }
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: 3px solid #e9a51b66;
+    border-color: #9c6a08;
+}
+
+.password-control {
+    position: relative;
+}
+
+.password-control input {
+    padding-right: 52px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 6px;
+    color: #44546a;
+    background: transparent;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #061b40;
+    background: #eef2f8;
+}
+
+.password-toggle:focus-visible {
+    outline: 3px solid #e9a51b99;
+    outline-offset: 1px;
+}
+
+.password-toggle svg {
+    width: 21px;
+    height: 21px;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-button {
+    border: 0;
+    border-radius: 30px;
+    padding: 13px 22px;
+    background: #061b40;
+    color: white;
+    font: 700 15px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background: #123766;
+}
+
+.action-button:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+.secondary-button {
+    background: #64748b;
+}
+
+.form-message {
+    min-height: 24px;
+    margin: 14px auto 0;
+    max-width: 1100px;
+    font: 600 14px/1.5 Arial, sans-serif;
+}
+
+.form-message[data-state="success"] {
+    color: #176b3a;
+}
+
+.form-message[data-state="error"] {
+    color: #a33a24;
+}
+
+.account-panel {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.account-panel p {
+    line-height: 1.6;
+}
+
+.booking-panel {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.booking-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+}
+
+.booking-fields .wide-field {
+    grid-column: 1 / -1;
+}
+
+.booking-list {
+    display: grid;
+    gap: 14px;
+}
+
+.booking-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 10px;
+    background: #fff2cc;
+    color: #694b00;
+    font: 700 12px Arial, sans-serif;
+}
+
+.booking-status[data-status="approved"],
+.booking-status[data-status="accepted"] {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.booking-status[data-status="rejected"] {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.booking-table-wrap {
+    overflow-x: auto;
+}
+
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font: 14px Arial, sans-serif;
+}
+
+.booking-table th,
+.booking-table td {
+    padding: 12px;
+    border: 1px solid #dbe2ec;
+    text-align: left;
+    vertical-align: top;
+}
+
+.booking-table th {
+    background: #eef3fb;
+    color: #071e45;
+    font-weight: 700;
+}
+
+.booking-table td {
+    color: #334155;
+}
+
+.booking-table-reason {
+    min-width: 180px;
+}
+
+.booking-table-wrap {
+    display: grid;
+    gap: 16px;
+}
+
+.booking-table.booking-table-vertical {
+    table-layout: fixed;
+}
+
+.booking-table-vertical th,
+.booking-table-vertical td {
+    width: 50%;
+}
+
+.booking-table-vertical th {
+    background: #eef3fb;
+}
+
+
+.booking-record {
+    padding: 18px;
+}
+
+.booking-record h4 {
+    margin-bottom: 8px;
+}
+
+.booking-record p {
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.booking-record .booking-status {
+    display: inline-block;
+    margin-top: 10px;
+    border-radius: 20px;
+    padding: 5px 10px;
+    background: #fff2cc;
+    color: #694b00;
+    font: 700 12px Arial, sans-serif;
+}
+
+.booking-record .booking-status[data-status="approved"],
+.booking-record .booking-status[data-status="accepted"] {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.booking-record .booking-status[data-status="rejected"] {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.booking-record .booking-status[data-status="cancelled"] {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 10px;
+    background: #fff2cc;
+    color: #694b00;
+    font: 700 12px Arial, sans-serif;
+}
+
+.status.approved,
+.status.accepted {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status.cancelled,
+.status.cancellation-pending {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.admin-dashboard {
+    max-width: 1100px;
+    margin: 24px auto 0;
+}
+
+.admin-dashboard-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.admin-dashboard-heading h3,
+.admin-dashboard-column h4 {
+    margin-bottom: 8px;
+}
+
+.admin-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 24px;
+}
+
+.admin-metric {
+    padding: 18px;
+    background: white;
+    border: 1px solid #dfe5ef;
+    border-radius: 14px;
+}
+
+.admin-metric span {
+    display: block;
+    color: #475569;
+    font: 600 13px Arial, sans-serif;
+}
+
+.admin-metric strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 28px;
+}
+
+.admin-dashboard-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    gap: 20px;
+}
+
+.admin-dashboard-column {
+    min-width: 0;
+}
+
+.admin-booking-record {
+    padding: 20px;
+    border-left: 4px solid #174078;
+}
+
+.admin-booking-record > h4 {
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.admin-booking-section {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e6ebf2;
+}
+
+.admin-booking-section h5 {
+    margin-bottom: 8px;
+    color: #17365f;
+    font-size: 14px;
+}
+
+.admin-booking-details {
+    margin: 0;
+}
+
+.admin-booking-detail {
+    display: grid;
+    grid-template-columns: minmax(105px, .4fr) minmax(0, 1fr);
+    gap: 8px 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid #edf0f5;
+    line-height: 1.45;
+}
+
+.admin-booking-detail:last-child {
+    border-bottom: 0;
+}
+
+.admin-booking-detail dt {
+    color: #475569;
+    font-weight: 700;
+}
+
+.admin-booking-detail dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.admin-booking-status-cancelled {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: #b42332;
+    background: #fff0f0;
+    font-weight: 700;
+}
+
+.admin-booking-detail-cancellation dt,
+.admin-booking-detail-cancellation dd {
+    color: #b42332;
+}
+
+.admin-booking-actions {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #e6ebf2;
+}
+
+.admin-rejection-field {
+    margin: 0 0 12px;
+}
+
+.admin-rejection-field textarea {
+    width: 100%;
+    min-height: 76px;
+    border: 1px solid #b9c5d6;
+    border-radius: 8px;
+    padding: 10px;
+    font: 14px/1.4 Arial, sans-serif;
+    resize: vertical;
+}
+
+.admin-decision-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 180px));
+    gap: 12px;
+}
+
+.admin-decision-button {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.admin-accept-button {
+    background: #16764a;
+}
+
+.admin-accept-button:hover {
+    background: #105b38;
+}
+
+.admin-reject-button {
+    background: #b42332;
+}
+
+.admin-reject-button:hover {
+    background: #8f1c28;
+}
+
+.admin-account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #dfe5ef;
+    line-height: 1.5;
+}
+
+.admin-account-details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-account-details p {
+    margin: 4px 0;
+}
+
+.admin-account-delete {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 9px 14px;
+    background: #b42332;
+}
+
+.admin-account-delete:hover {
+    background: #8f1c28;
+}
+
+.admin-account:last-child {
+    border-bottom: 0;
+}
+
+@media(max-width: 650px) {
+    .portal-section,
+    .booking-section {
+        padding: 35px 12px;
+    }
+
+    #signin.portal-section {
+        padding: 12px;
+    }
+
+    .signin-dialog {
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        padding: 28px 18px;
+        border-radius: 20px;
+    }
+
+    .signin-close {
+        top: 10px;
+        right: 10px;
+    }
+
+    .portal-grid,
+    .booking-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-role-chooser {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-fields .wide-field {
+        grid-column: auto;
+    }
+
+    .portal-card,
+    .booking-panel {
+        padding: 18px;
+    }
+
+    .admin-metrics,
+    .admin-dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="#home" class="logo">
+        <img src="/assets/vemana_logo.jpeg"
+             alt="Vemana Institute of Technology Logo">
+    </a>
+
+    <div class="college-name">
+        <h1>VEMANA INSTITUTE OF TECHNOLOGY</h1>
+    </div>
+
+    <div class="header-right">
+
+        <a href="#signin" class="signin" id="signInLink">
+            ♟ &nbsp; Sign In
+        </a>
+
+        <button class="signin install-app-button" id="installAppButton" type="button" hidden>
+            Install App
+        </button>
+
+        <nav>
+            <a href="#home" class="active" data-page-target="home" aria-current="page">⌂ &nbsp; Home</a>
+            <a href="#halls" data-page-target="halls">▦ &nbsp; Explore Halls</a>
+            <a href="#bookings" data-page-target="bookings">▣ &nbsp; My Bookings</a>
+            <a href="#about" data-page-target="about">● &nbsp; About</a>
+        </nav>
+
+    </div>
+
+</header>
+
+<!-- HOME INTRO -->
+
+<main id="homeView" data-page-view="home">
+<section class="home-hero" id="home">
+    <div class="home-hero-banner">
+        <picture class="home-hero-picture">
+            <source media="(max-width: 650px)" srcset="/assets/vemana-home-hero-mobile.jpeg">
+            <img class="home-hero-image" src="/assets/vemana-home-hero.jpeg" alt="">
+        </picture>
+        <div class="home-hero-content">
+            <span class="home-hero-eyebrow">Vemana Institute of Technology</span>
+            <h1 class="home-hero-title">Make every campus event a memorable experience.</h1>
+            <p class="home-hero-copy">Book the perfect hall for seminars, workshops, events and more — quickly and easily.</p>
+            <a class="home-hero-action" href="#halls" aria-label="Explore Halls">
+                <span class="home-hero-action-label">Explore Halls</span>
+                <span class="home-hero-action-icon" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="home-guide" aria-labelledby="guideHeading">
+    <div class="guide-card">
+        <span class="section-eyebrow">HOW IT WORKS</span>
+        <h2 id="guideHeading">A clear path to your event.</h2>
+        <p>Choose a hall, check your preferred time and send your request. Follow the decision from your student portal.</p>
+        <a href="#bookings" class="home-action">Start a booking</a>
+    </div>
+</section>
+
+<section class="student-benefits" aria-labelledby="benefitsHeading">
+    <div class="student-benefits-inner">
+        <span class="section-eyebrow">BUILT FOR STUDENTS</span>
+        <h2 id="benefitsHeading">Everything in one place.</h2>
+        <p class="benefits-intro">Less back-and-forth. Clear booking status. A simple way to plan campus events.</p>
+
+        <div class="benefit-grid">
+            <article class="benefit-card">
+                <span class="benefit-number">01</span>
+                <h3>Find your space</h3>
+                <p>Explore the halls and choose the right space for your event.</p>
+            </article>
+            <article class="benefit-card">
+                <span class="benefit-number">02</span>
+                <h3>Send your request</h3>
+                <p>Share your preferred date, time and event details in one request.</p>
+            </article>
+            <article class="benefit-card">
+                <span class="benefit-number">03</span>
+                <h3>Track every request</h3>
+                <p>Review booking decisions and current request status from your student portal.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="home-closing" aria-label="HallConnect">
+    <div class="home-closing-card">
+        <h2>Campus spaces, thoughtfully coordinated.</h2>
+    </div>
+</section>
+
+<section class="booking-section" aria-labelledby="campusEventsHeading">
+    <div class="section-heading">
+        <span class="line"></span>
+        <h2 id="campusEventsHeading">Campus events &amp; highlights</h2>
+        <span class="line"></span>
+    </div>
+    <p class="section-description">Search published campus events and review upcoming hall bookings.</p>
+    <div class="booking-panel">
+        <h3>Find campus events</h3>
+        <div class="booking-fields">
+            <label class="form-field" for="eventSearch">Search events
+                <input id="eventSearch" type="search" autocomplete="off">
+            </label>
+            <label class="form-field" for="eventCategoryFilter">Event type
+                <select id="eventCategoryFilter"><option value="">All event types</option></select>
+            </label>
+            <label class="form-field" for="eventBranchFilter">Organising branch
+                <select id="eventBranchFilter"><option value="">All branches</option></select>
+            </label>
+            <label class="form-field" for="eventTimelineFilter">Event timing
+                <select id="eventTimelineFilter">
+                    <option value="upcoming">Upcoming and ongoing</option>
+                    <option value="all">All events</option>
+                    <option value="past">Past events</option>
+                </select>
+            </label>
+        </div>
+        <div class="booking-list" id="homeEvents" aria-live="polite"></div>
+        <p class="form-message" id="noCampusEvents" role="status" aria-live="polite">No events published yet. Check back soon.</p>
+    </div>
+</section>
+
+<section class="booking-section" aria-labelledby="campusScheduleHeading">
+    <div class="section-heading">
+        <span class="line"></span>
+        <h2 id="campusScheduleHeading">Campus schedule</h2>
+        <span class="line"></span>
+    </div>
+    <div class="booking-panel">
+        <h3>Today</h3>
+        <div class="admin-dashboard-columns">
+            <section class="admin-dashboard-column" aria-labelledby="todayBookingsHeading">
+                <h4 id="todayBookingsHeading">Approved hall bookings</h4>
+                <div class="booking-list" id="homeTodayBookings" aria-live="polite"></div>
+            </section>
+            <section class="admin-dashboard-column" aria-labelledby="todayEventsHeading">
+                <h4 id="todayEventsHeading">Campus events</h4>
+                <div class="booking-list" id="homeTodayEvents" aria-live="polite"></div>
+            </section>
+        </div>
+    </div>
+    <div class="booking-panel">
+        <h3>Upcoming events &amp; hall bookings</h3>
+        <div class="booking-list" id="homeScheduleList" aria-live="polite"></div>
+    </div>
+</section>
+</main>
+
+<!-- OUR HALLS -->
+
+<section class="halls" id="halls" data-page-view="halls" hidden>
+
+    <div class="section-heading">
+
+        <span class="line"></span>
+
+        <h2>Our Halls</h2>
+
+        <span class="line"></span>
+
+    </div>
+
+    <p class="subtitle">
+        Choose from our premium venues
+    </p>
+
+    <p class="api-status" id="apiStatus" data-state="checking" role="status" aria-live="polite">
+        Checking backend connection...
+    </p>
+
+    <div class="hall-container">
+
+        <!-- AUDITORIUM HALL -->
+
+        <div class="hall-card" data-hall-card="auditorium">
+
+            <div class="auditorium-visual">
+
+                <img
+                    src="/assets/auditorium.jpg"
+                    class="hall-image"
+                    alt="Vemana Auditorium Hall"
+                >
+
+            </div>
+
+            <div class="hall-details">
+
+                <div class="hall-title">
+
+                    <div class="hall-icon">♟</div>
+
+                    <h3 data-hall-name>Auditorium Hall</h3>
+
+                </div>
+
+                <p class="description" data-hall-description>
+                    A spacious and modern auditorium
+                    perfect for large events, conferences
+                    and seminars.
+                </p>
+
+                <div class="hall-info">
+
+                    <div class="info-item">
+                        <span class="info-icon">♟</span>
+                        <span>Capacity<br><span data-hall-capacity>500</span></span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <span>Features<br><span data-hall-features>Stage / AV</span></span>
+                    </div>
+
+                </div>
+
+                <a href="#bookings" class="details-btn">
+                    View Details &nbsp; ➜
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SEMINAR HALL -->
+
+        <div class="hall-card" data-hall-card="seminar-hall">
+
+            <img
+                src="/assets/seminar_hall.jpeg"
+                class="hall-image"
+                alt="Vemana Seminar Hall"
+            >
+
+            <div class="hall-details">
+
+                <div class="hall-title">
+
+                    <div class="hall-icon">▣</div>
+
+                    <h3 data-hall-name>Seminar Hall</h3>
+
+                </div>
+
+                <p class="description" data-hall-description>
+                    A modern seminar hall ideal for
+                    workshops, presentations and
+                    academic sessions.
+                </p>
+
+                <div class="hall-info">
+
+                    <div class="info-item">
+                        <span class="info-icon">♟</span>
+                        <span>Capacity<br><span data-hall-capacity>Medium capacity</span></span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <span>Features<br><span data-hall-features>Presentation-ready</span></span>
+                    </div>
+
+                </div>
+
+                <a href="#bookings" class="details-btn">
+                    View Details &nbsp; ➜
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="booking-panel">
+        <h3>Check live hall availability</h3>
+        <form id="publicAvailabilityForm">
+            <div class="booking-fields">
+                <label class="form-field" for="publicAvailabilityHall">Hall
+                    <select id="publicAvailabilityHall" required>
+                        <option value="">Choose a hall</option>
+                        <option>Auditorium</option>
+                        <option>Seminar Hall</option>
+                    </select>
+                </label>
+                <label class="form-field" for="publicAvailabilityDate">Date
+                    <input id="publicAvailabilityDate" type="date" required>
+                </label>
+                <label class="form-field" for="publicAvailabilityStart">Start time
+                    <input id="publicAvailabilityStart" type="time" required>
+                </label>
+                <label class="form-field" for="publicAvailabilityEnd">End time
+                    <input id="publicAvailabilityEnd" type="time" required>
+                </label>
+            </div>
+            <button class="action-button" type="submit">Check availability</button>
+            <button class="action-button secondary-button" id="continueFromAvailability" type="button" hidden>Continue to request booking</button>
+        </form>
+        <p class="form-message" id="publicAvailabilityMessage" role="status" aria-live="polite"></p>
+    </div>
+
+</section>
+
+<section class="portal-section" id="signin" role="dialog" aria-modal="true" aria-labelledby="authHeading" tabindex="-1" hidden>
+    <div class="signin-dialog">
+    <button class="signin-close" id="closeSignIn" type="button" aria-label="Close sign in">&times;</button>
+    <div class="section-heading">
+        <span class="line"></span>
+        <h2 id="authHeading">Sign in</h2>
+        <span class="line"></span>
+    </div>
+    <p class="section-description" id="authIntro">
+        Choose whether you want to sign in as a student or an administrator.
+    </p>
+
+    <div class="auth-role-chooser" id="authRoleChooser">
+        <button class="auth-role-button" id="chooseStudentAuth" type="button" data-auth-role="student" aria-controls="studentAuthView">
+            Student sign in
+            <span>Book halls and track your requests.</span>
+        </button>
+        <button class="auth-role-button" id="chooseAdminAuth" type="button" data-auth-role="admin" aria-controls="adminAuthView">
+            Admin sign in
+            <span>Review bookings and manage hall access.</span>
+        </button>
+    </div>
+
+    <div class="auth-view" id="studentAuthView" hidden>
+        <button class="auth-back-button" type="button" data-auth-back>← Back to account type</button>
+        <div class="portal-grid auth-single-form">
+        <form class="portal-card" id="loginForm">
+            <h3>Student sign in</h3>
+            <label class="form-field" for="loginEmail">
+                Email
+                <input id="loginEmail" name="email" type="email" autocomplete="username" maxlength="254" required>
+            </label>
+            <div class="form-field">
+                <label for="loginPassword">Password</label>
+                <span class="password-control">
+                    <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+                    <button class="password-toggle" type="button" aria-label="Show password" aria-controls="loginPassword" aria-pressed="false" data-password-toggle>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path class="password-eye-slash" d="m3 3 18 18" hidden></path>
+                        </svg>
+                    </button>
+                </span>
+            </div>
+            <button class="action-button" type="submit">Sign in</button>
+            <button class="auth-inline-button" id="showRegisterForm" type="button">Create a student account</button>
+        </form>
+
+        <form class="portal-card" id="registerForm" hidden>
+            <h3>Create a student account</h3>
+            <button class="auth-inline-button" id="backToStudentLogin" type="button">Back to student sign in</button>
+            <label class="form-field" for="registerName">
+                Full name
+                <input id="registerName" name="name" type="text" autocomplete="name" maxlength="120" required>
+            </label>
+            <label class="form-field" for="registerStudentId">
+                Student ID
+                <input id="registerStudentId" name="studentId" type="text" maxlength="80" required>
+            </label>
+            <label class="form-field" for="registerEmail">
+                Email
+                <input id="registerEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <div class="form-field">
+                <label for="registerPassword">Password (at least 6 characters)</label>
+                <span class="password-control">
+                    <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="6" maxlength="128" required>
+                    <button class="password-toggle" type="button" aria-label="Show password" aria-controls="registerPassword" aria-pressed="false" data-password-toggle>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path class="password-eye-slash" d="m3 3 18 18" hidden></path>
+                        </svg>
+                    </button>
+                </span>
+            </div>
+            <button class="action-button" type="submit">Create account</button>
+        </form>
+        </div>
+    </div>
+
+    <div class="auth-view" id="adminAuthView" hidden>
+        <button class="auth-back-button" type="button" data-auth-back>← Back to account type</button>
+        <div class="portal-grid auth-single-form">
+        <form class="portal-card" id="adminLoginForm">
+            <h3>Administrator sign in</h3>
+            <label class="form-field" for="adminLoginEmail">
+                Admin email
+                <input id="adminLoginEmail" name="email" type="email" autocomplete="username" maxlength="254" required>
+            </label>
+            <div class="form-field">
+                <label for="adminLoginPassword">Password</label>
+                <span class="password-control">
+                    <input id="adminLoginPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+                    <button class="password-toggle" type="button" aria-label="Show password" aria-controls="adminLoginPassword" aria-pressed="false" data-password-toggle>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path class="password-eye-slash" d="m3 3 18 18" hidden></path>
+                        </svg>
+                    </button>
+                </span>
+            </div>
+            <button class="action-button" type="submit">Sign in as administrator</button>
+        </form>
+        </div>
+    </div>
+
+    <div class="account-panel" id="accountPanel" hidden>
+        <p>Signed in as <strong id="accountName"></strong> (<span id="accountEmail"></span>).</p>
+        <button class="action-button secondary-button" id="logoutButton" type="button">Sign out</button>
+    </div>
+    <p class="form-message" id="authMessage" role="status" aria-live="polite">Checking your sign-in status...</p>
+
+    <div class="admin-dashboard" id="adminDashboard" hidden>
+        <div class="admin-dashboard-heading">
+            <div>
+                <h3>Administrator dashboard</h3>
+                <p>Review booking requests and view registered student accounts.</p>
+            </div>
+            <button class="action-button secondary-button" id="refreshAdminDashboard" type="button">Refresh dashboard</button>
+        </div>
+        <p class="form-message" id="adminDashboardMessage" role="status" aria-live="polite"></p>
+        <div class="admin-metrics" aria-label="Dashboard summary">
+            <div class="admin-metric"><span>Total bookings</span><strong id="adminBookingCount">0</strong></div>
+            <div class="admin-metric"><span>Pending review</span><strong id="adminPendingCount">0</strong></div>
+            <div class="admin-metric"><span>Student accounts</span><strong id="adminAccountCount">0</strong></div>
+        </div>
+        <div class="admin-dashboard-columns">
+            <section class="admin-dashboard-column" aria-labelledby="adminBookingsHeading">
+                <h4 id="adminBookingsHeading">Booking requests</h4>
+                <div class="booking-fields">
+                    <label class="form-field" for="adminBookingSearch">Search requests
+                        <input id="adminBookingSearch" type="search" autocomplete="off">
+                    </label>
+                    <label class="form-field" for="adminBookingStatus">Booking status
+                        <select id="adminBookingStatus">
+                            <option value="">All statuses</option>
+                            <option>Pending</option>
+                            <option>Approved</option>
+                            <option>Rejected</option>
+                            <option>Cancelled</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="booking-list" id="adminBookingList" aria-live="polite"></div>
+            </section>
+            <section class="admin-dashboard-column" aria-labelledby="adminAccountsHeading">
+                <h4 id="adminAccountsHeading">Student accounts</h4>
+                <div id="adminAccountList" aria-live="polite"></div>
+            </section>
+        </div>
+        <div class="admin-dashboard-columns">
+            <section class="admin-dashboard-column" aria-labelledby="bookingExportHeading">
+                <h4 id="bookingExportHeading">Booking records Excel export</h4>
+                <p>Download booking records, decisions, and maintenance history.</p>
+                <button class="action-button secondary-button" id="exportBookings" type="button">Download booking records</button>
+            </section>
+            <section class="admin-dashboard-column" aria-labelledby="accountExportHeading">
+                <h4 id="accountExportHeading">Student account details</h4>
+                <p>Passwords are securely hashed and are not included in the export.</p>
+                <button class="action-button secondary-button" id="exportAccounts" type="button">Download account details</button>
+            </section>
+        </div>
+        <div class="admin-dashboard-columns">
+            <section class="admin-dashboard-column" aria-labelledby="maintenanceHeading">
+                <h4 id="maintenanceHeading">Schedule hall maintenance</h4>
+                <form id="maintenanceForm">
+                    <label class="form-field" for="maintenanceHall">Hall
+                        <select id="maintenanceHall" required>
+                            <option value="">Choose a hall</option>
+                            <option>Auditorium</option>
+                            <option>Seminar Hall</option>
+                        </select>
+                    </label>
+                    <label class="form-field" for="maintenanceDate">Date
+                        <input id="maintenanceDate" type="date" required>
+                    </label>
+                    <div class="booking-fields">
+                        <label class="form-field" for="maintenanceStart">Start time
+                            <input id="maintenanceStart" type="time" required>
+                        </label>
+                        <label class="form-field" for="maintenanceEnd">End time
+                            <input id="maintenanceEnd" type="time" required>
+                        </label>
+                    </div>
+                    <label class="form-field" for="maintenanceReason">Maintenance details
+                        <textarea id="maintenanceReason" maxlength="500" required></textarea>
+                    </label>
+                    <button class="action-button" type="submit">Schedule maintenance</button>
+                </form>
+                <p class="form-message" id="maintenanceMessage" role="status" aria-live="polite"></p>
+                <h4>Scheduled maintenance</h4>
+                <div class="booking-list" id="maintenanceList" aria-live="polite"></div>
+            </section>
+            <section class="admin-dashboard-column" aria-labelledby="publishEventHeading">
+                <h4 id="publishEventHeading">Publish a campus event</h4>
+                <form id="eventForm">
+                    <input id="eventId" type="hidden">
+                    <label class="form-field" for="eventTitle">Event title
+                        <input id="eventTitle" maxlength="200" required>
+                    </label>
+                    <div class="booking-fields">
+                        <label class="form-field" for="eventDate">Start date
+                            <input id="eventDate" type="date" required>
+                        </label>
+                        <label class="form-field" for="eventStartTime">Start time
+                            <input id="eventStartTime" type="time" value="09:00" required>
+                        </label>
+                        <label class="form-field" for="eventEndDate">End date
+                            <input id="eventEndDate" type="date" required>
+                        </label>
+                        <label class="form-field" for="eventEndTime">End time
+                            <input id="eventEndTime" type="time" value="23:59" required>
+                        </label>
+                    </div>
+                    <label class="form-field" for="eventCategory">Event type
+                        <input id="eventCategory" maxlength="80" value="Campus event" required>
+                    </label>
+                    <label class="form-field" for="eventBranch">Organising branch
+                        <input id="eventBranch" maxlength="120">
+                    </label>
+                    <label class="form-field" for="eventVenue">Venue
+                        <input id="eventVenue" maxlength="200">
+                    </label>
+                    <label class="form-field" for="eventDescription">Description
+                        <textarea id="eventDescription" maxlength="5000" required></textarea>
+                    </label>
+                    <label class="form-field" for="eventImage">Event photo / poster (max 5 MB)
+                        <input id="eventImage" type="file" accept="image/*">
+                    </label>
+                    <div class="form-actions">
+                        <button class="action-button" id="eventSubmit" type="submit">Publish event</button>
+                        <button class="action-button secondary-button" id="eventCancelEdit" type="button" hidden>Cancel edit</button>
+                    </div>
+                </form>
+                <p class="form-message" id="eventMessage" role="status" aria-live="polite"></p>
+                <h4>Published events</h4>
+                <div class="booking-list" id="adminEventsList" aria-live="polite"></div>
+            </section>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="booking-section" id="bookings" data-page-view="bookings" hidden>
+    <div class="section-heading">
+        <span class="line"></span>
+        <h2>Hall Bookings</h2>
+        <span class="line"></span>
+    </div>
+    <p class="section-description">
+        Submit a request for an Auditorium or Seminar Hall. Requests are reviewed by the administrator.
+    </p>
+    <p id="bookingAccessNotice" class="section-description">
+        Use Sign In at the top of the page and choose Student to submit and track booking requests.
+    </p>
+
+    <div class="booking-panel" id="bookingPanel" hidden>
+        <h3>Request a booking</h3>
+        <form id="bookingForm">
+            <div class="booking-fields">
+                <label class="form-field" for="bookingHall">
+                    Hall
+                    <select id="bookingHall" name="hall" required disabled>
+                        <option value="">Loading available halls...</option>
+                    </select>
+                </label>
+                <label class="form-field" for="eventType">
+                    Event type
+                    <select id="eventType" name="eventType" required>
+                        <option value="">Choose an event type</option>
+                        <option>Seminar</option>
+                        <option>Workshop</option>
+                        <option>Guest lecture</option>
+                        <option>Club event</option>
+                        <option>Other campus event</option>
+                    </select>
+                </label>
+                <label class="form-field" for="bookingDate">
+                    Date
+                    <input id="bookingDate" name="date" type="date" required>
+                </label>
+                <label class="form-field" for="attendees">
+                    Expected attendees
+                    <input id="attendees" name="attendees" type="number" min="1" step="1" required>
+                </label>
+                <fieldset class="form-field">
+                    <legend>Start time</legend>
+                    <div class="time-picker">
+                        <select id="bookingStartHour" aria-label="Start hour" required>
+                            <option value="">Hour</option>
+                        </select>
+                        <select id="bookingStartMinute" aria-label="Start minute" required>
+                            <option value="">Minute</option>
+                        </select>
+                        <select id="bookingStartPeriod" aria-label="Start AM or PM" required>
+                            <option value="">AM/PM</option>
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+                    </div>
+                    <input id="bookingStart" name="start" type="hidden" required>
+                </fieldset>
+                <fieldset class="form-field">
+                    <legend>End time</legend>
+                    <div class="time-picker">
+                        <select id="bookingEndHour" aria-label="End hour" required>
+                            <option value="">Hour</option>
+                        </select>
+                        <select id="bookingEndMinute" aria-label="End minute" required>
+                            <option value="">Minute</option>
+                        </select>
+                        <select id="bookingEndPeriod" aria-label="End AM or PM" required>
+                            <option value="">AM/PM</option>
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+                    </div>
+                    <input id="bookingEnd" name="end" type="hidden" required>
+                </fieldset>
+                <label class="form-field" for="bookingBranch">
+                    Branch
+                    <input id="bookingBranch" name="branch" type="text" maxlength="100" required>
+                </label>
+                <label class="form-field" for="academicYear">
+                    Academic year
+                    <select id="academicYear" name="academicYear" required>
+                        <option value="">Choose your year</option>
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                    </select>
+                </label>
+                <label class="form-field wide-field" for="bookingPurpose">
+                    Purpose and event details
+                    <textarea id="bookingPurpose" name="purpose" maxlength="2000" required></textarea>
+                </label>
+            </div>
+            <button class="action-button" id="bookingSubmit" type="submit">Check availability and request booking</button>
+            <p class="form-message" id="bookingAvailabilityMessage" role="status" aria-live="polite"></p>
+        </form>
+        <p class="form-message" id="bookingMessage" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="booking-panel" id="myBookingsPanel" hidden>
+        <h3>Booking history</h3>
+        <div class="booking-fields">
+            <label class="form-field" for="bookingHistorySearch">Search history
+                <input id="bookingHistorySearch" type="search" autocomplete="off">
+            </label>
+            <label class="form-field" for="bookingHistoryStatus">Booking status
+                <select id="bookingHistoryStatus">
+                    <option value="">All statuses</option>
+                    <option>Pending</option>
+                    <option>Approved</option>
+                    <option>Rejected</option>
+                    <option>Cancelled</option>
+                </select>
+            </label>
+        </div>
+        <div class="booking-list" id="myBookingsList" aria-live="polite"></div>
+    </div>
+
+    <div class="booking-panel" id="studentProfilePanel" hidden>
+        <h3>Student profile</h3>
+        <div class="booking-list" id="studentProfileDetails" aria-live="polite"></div>
+    </div>
+
+    <div class="booking-panel" id="studentNotificationsPanel" hidden>
+        <h3>Notifications</h3>
+        <label class="form-field" for="notificationFilter">Show notifications
+            <select id="notificationFilter">
+                <option value="all">All notifications</option>
+                <option value="unread">Unread</option>
+                <option value="read">Read</option>
+            </select>
+        </label>
+        <div class="booking-list" id="studentNotifications" aria-live="polite"></div>
+    </div>
+</section>
+
+<section class="about-page" id="about" data-page-view="about" hidden aria-labelledby="aboutHeading">
+    <div class="about-page-inner">
+        <div class="about-intro">
+            <span class="section-eyebrow">ABOUT OUR COLLEGE</span>
+            <h2 id="aboutHeading">Vemana Institute of Technology</h2>
+            <p>Established in 1999 by Karnataka Reddy Jana Sangha, Vemana Institute of Technology is a Bengaluru engineering institution named in honour of Mahayogi Vemana, the poet and social reformer. The college is committed to academic and research excellence and to preparing students through technical education.</p>
+        </div>
+
+        <div class="about-facts" aria-label="College overview">
+            <article class="about-fact">
+                <strong>Established 1999</strong>
+                <span>A long-standing engineering institution in Bengaluru.</span>
+            </article>
+            <article class="about-fact">
+                <strong>AICTE approved</strong>
+                <span>Recognized by the Department of Higher Education, Government of Karnataka.</span>
+            </article>
+            <article class="about-fact">
+                <strong>Autonomous institution</strong>
+                <span>Granted autonomous status in 2026.</span>
+            </article>
+            <article class="about-fact">
+                <strong>NBA accredited</strong>
+                <span>Committed to quality in technical education.</span>
+            </article>
+        </div>
+
+        <section class="about-story" aria-labelledby="aboutLearningHeading">
+            <h3 id="aboutLearningHeading">Learning, research and innovation</h3>
+            <p>Vemana IT offers eight undergraduate engineering programs, including Computer Science, Information Science, Electronics and Communication, Mechanical, Civil, Artificial Intelligence and Machine Learning, Data Science, and Cyber Security.</p>
+            <p>The college also supports research and hands-on learning through research centres, skill laboratories, centres of excellence, and a business incubation centre.</p>
+        </section>
+
+        <div class="about-campus-grid">
+            <figure class="about-photo-card">
+                <img
+                    class="about-campus-photo"
+                    src="/assets/vemana-campus.jpeg"
+                    alt="Vemana Institute of Technology campus building in Bengaluru"
+                    loading="lazy"
+                >
+                <figcaption class="about-photo-caption">Vemana Institute of Technology, Bengaluru</figcaption>
+            </figure>
+
+            <section class="about-location" aria-labelledby="campusLocationHeading">
+                <h3 id="campusLocationHeading">Visit our campus</h3>
+                <address>#1 Mahayogi Vemana Road, 3rd Block,<br>Koramangala, Bengaluru 560034</address>
+                <a
+                    class="about-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Vemana+Institute+of+Technology%2C+Bengaluru"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >Open directions in Google Maps</a>
+                <iframe
+                    class="about-map"
+                    src="https://www.google.com/maps?q=Vemana+Institute+of+Technology%2C+1+Mahayogi+Vemana+Road%2C+Koramangala%2C+Bengaluru+560034&amp;output=embed"
+                    title="Map showing Vemana Institute of Technology in Bengaluru"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                ></iframe>
+                <p>Office hours: 8:30 AM–5:30 PM</p>
+                <p>General enquiries:
+                    <a href="tel:+918025529874">+91 80 2552 9874</a> /
+                    <a href="tel:+918025529875">2552 9875</a>
+                </p>
+                <p>Admissions:
+                    <a href="tel:+919035153163">+91 90351 53163</a> /
+                    <a href="mailto:info@vemanait.edu.in">info@vemanait.edu.in</a>
+                </p>
+            </section>
+        </div>
+
+        <div class="about-website">
+            <p>Learn more from the college’s official website.</p>
+            <a class="about-website-link" href="https://www.vemanait.edu.in/" target="_blank" rel="noopener noreferrer">Visit Vemana Institute of Technology</a>
+        </div>
+    </div>
+</section>
+
+<section class="legal-page" id="privacy" data-page-view="privacy" hidden aria-labelledby="privacyHeading">
+    <div class="legal-page-inner">
+        <div class="legal-intro">
+            <span class="section-eyebrow">YOUR INFORMATION</span>
+            <h1 id="privacyHeading">Privacy Policy</h1>
+            <p>This policy explains what information HallConnect uses to provide student accounts and campus hall booking requests.</p>
+        </div>
+        <div class="legal-content">
+            <section aria-labelledby="privacyCollectedHeading">
+                <h2 id="privacyCollectedHeading">Information you provide</h2>
+                <p>When you register, HallConnect uses your name, student ID, email address, and password. A booking request may include the selected hall, event type, date and time, attendee count, branch, academic year, and event purpose.</p>
+            </section>
+            <section aria-labelledby="privacyUseHeading">
+                <h2 id="privacyUseHeading">How information is used</h2>
+                <p>Account details are used to sign you in and associate requests with your account. Booking details are used to check scheduling conflicts, manage requests, and let authorized administrators review and respond to them.</p>
+            </section>
+            <section aria-labelledby="privacyStorageHeading">
+                <h2 id="privacyStorageHeading">Storage and account security</h2>
+                <p>Information is stored in the application’s configured data store. Passwords are protected using a salted, one-way hash rather than stored as readable text. HallConnect uses a first-party session cookie for sign-in; it expires after inactivity and is cleared when you sign out.</p>
+                <p>Booking decision, event, and maintenance notifications and their read status are stored with your account so they remain available when you sign in again.</p>
+                <p>Only provide information needed for your account or booking request. Contact the HallConnect administrator through your institution to ask about correcting or removing your information.</p>
+            </section>
+            <section aria-labelledby="privacyThirdPartyHeading">
+                <h2 id="privacyThirdPartyHeading">External services</h2>
+                <p>The About page embeds Google Maps, and the site loads fonts from Google Fonts. Opening these services or external links may send connection information to their providers and is subject to their own privacy policies.</p>
+            </section>
+            <p class="legal-updated">Last updated: November 24, 2026.</p>
+        </div>
+    </div>
+</section>
+
+<section class="legal-page" id="terms" data-page-view="terms" hidden aria-labelledby="termsHeading">
+    <div class="legal-page-inner">
+        <div class="legal-intro">
+            <span class="section-eyebrow">USING HALLCONNECT</span>
+            <h1 id="termsHeading">Terms &amp; Conditions</h1>
+            <p>These guidelines explain how to use HallConnect’s campus hall booking and account features.</p>
+        </div>
+        <div class="legal-content">
+            <section aria-labelledby="termsUseHeading">
+                <h2 id="termsUseHeading">Use of the service</h2>
+                <p>Use HallConnect only for authorized campus activities. Provide accurate account and event information, and do not misuse the service or submit requests on another person’s behalf without permission.</p>
+            </section>
+            <section aria-labelledby="termsBookingHeading">
+                <h2 id="termsBookingHeading">Booking requests and approval</h2>
+                <p>Submitting a request does not reserve a hall. A booking is confirmed only after an authorized administrator approves it. Requests are subject to scheduling, maintenance, and applicable campus requirements; availability may change.</p>
+            </section>
+            <section aria-labelledby="termsAccountHeading">
+                <h2 id="termsAccountHeading">Your account</h2>
+                <p>Keep your sign-in details private and sign out when using a shared device. Notify the HallConnect administrator if you believe someone has used your account without permission.</p>
+            </section>
+            <section aria-labelledby="termsAvailabilityHeading">
+                <h2 id="termsAvailabilityHeading">Service availability and external links</h2>
+                <p>Features may be updated or temporarily unavailable. Google Maps and the college website are external services; HallConnect does not control their content or availability.</p>
+            </section>
+            <p class="legal-updated">Last updated: November 24, 2026.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <a href="#home" class="footer-logo">
+
+        <img
+            src="/assets/vemana_logo.jpeg"
+            alt="Vemana Institute of Technology Logo"
+        >
+
+    </a>
+
+    <div class="divider"></div>
+
+    <div class="copyright">
+        © 2026 Vemana Institute of Technology,
+        Bengaluru. All rights reserved.
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer-links">
+
+        <a href="#privacy">Privacy Policy</a>
+
+        <a href="#terms">Terms &amp; Conditions</a>
+
+        <a href="#about">Contact Us</a>
+
+    </div>
+
+    <div class="social">
+
+        <a href="#" aria-label="Facebook">f</a>
+
+        <a href="#" aria-label="YouTube">▶</a>
+
+        <a href="#" aria-label="LinkedIn">in</a>
+
+    </div>
+<script src="./frontend/home.js" defer></script>
+</footer>
+</body>
+</html>

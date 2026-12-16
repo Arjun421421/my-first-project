@@ -1,0 +1,9 @@
+[build]
+  command = "node scripts/build-netlify.js"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://community-hall-booking-api-oenc.onrender.com/api/:splat"
+  status = 200
+  force = true
